@@ -1,0 +1,180 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[hidelinks]{hyperref}
+\hypersetup{pdftitle={Equality and stability for degree-product matchings in weighted hypercubes},pdfauthor={}}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\dist}{\operatorname{dist}}
+\newcommand{\gap}{\operatorname{gap}}
+\begin{document}
+\begin{center}
+{\LARGE Equality and stability for degree-product\\[3pt] matchings in weighted hypercubes\par}
+\vspace{\baselineskip}
+{\large December 28, 2026\par}\vspace{2pt}
+\end{center}
+\begin{abstract}
+Let $S$ contain $2^{n-1}+k$ vertices of the cube with positive direction weights. An induced edge qualifies if the product of its weighted endpoint degrees is at least the sum of the squared weights. The maximum number of disjoint qualifying edges is at least $k$. For $k>0$, we prove that equality holds for every positive weighting exactly when $S$ contains a parity class. In contrast, when one direction dominates, equality means that $S$ meets every pair in that direction. In this regime the number of swaps needed to reach equality equals the matching surplus below $n-2$, but can reach $2^{n-2}-1$ at surplus $n-2$. We also give a perfect matching that avoids all nonqualifying induced edges and use it to constrain equality sets on faces.
+\end{abstract}
+\section{Two meanings of equality}
+Write $Q_n$ for the graph on binary strings of length $n\ge1$, with edges between strings differing in one bit. Write $x^j$ for the result of flipping bit $j$ of $x$. Set $M=2^{n-1}$. For nonnegative weights $w_1,\ldots,w_n$, not all zero, put
+\[
+ E=\sum_j w_j^2,\qquad d_S(x)=\sum_{j:x^j\in S}w_j.
+\]
+For $S\subseteq Q_n$ of size $M+k$, $0\le k\le M$, let $H_w(S)$ consist of the vertices of $S$ and those edges $xy$ in $S$ of positive weight with $d_S(x)d_S(y)\ge E$. Call these edges \emph{heavy}. All degrees refer to $S$, even when considering smaller sets. Write $\nu_w(S)$ for the maximum matching size of $H_w(S)$ and $r=\nu_w(S)-k$ for the surplus. We call $S$ extremal for $w$ when $r=0$.
+
+Huang's signed cube matrix gives a lower bound on the maximum degree of an induced subgraph with more than half the vertices~\cite{huang}. Mathews gives a weighted form of the degree bound~\cite{mathews}. The matching bound $\nu_w(S)\ge k$ is the starting point of the preceding manuscript~\cite{first}. We give a self-contained proof for real weights using a stronger avoidance statement. Our main question is which sets attain the bound, rather than how large an individual degree must be.
+
+\paragraph{Relation to earlier work.}
+Laplante, Naserasr and Sunny \cite[Corollaries 3 and 17]{LNS} give the unweighted degree-product guarantee for a single edge. Our question concerns equality in the matching bound as the directional weights vary. We focus on the classification below, the number of weightings needed to test it, and the exact distance to equality when one direction dominates.
+
+There is a useful distinction between two matching arguments used here. For an orthogonal signing, Zeraoulia \cite{Zer} obtains matchings from a vertex set into its complement, with multiplicity bounds, under a norm bound on the induced block. The face-matching conclusion below is an instance of that principle: the degree-product estimate supplies the norm bound on each face. For deletion of arbitrary edges we instead bound the matrix of the deleted edges. This local condition differs from the total fault counts considered in conditional matching preclusion \cite{PS}. We make no priority claim for the general spectral argument or the graph examples.
+
+\begin{theorem}[Universal equality]\label{univ}
+Let $n\ge2$. For $k>0$, the following are equivalent:
+\begin{enumerate}
+\item $S$ is extremal for every positive weighting.
+\item $S$ is extremal for unit weights and for each of the $n$ weightings with one weight $2(n-1)$ and the rest one.
+\item $S$ contains all even vertices or all odd vertices.
+\end{enumerate}
+For $k=0$, the same equivalence holds if the last condition is replaced by: $S$ is a parity class on all bits or on all but one bit, with the omitted bit free.
+\end{theorem}
+
+The conclusion changes for a single weighting. For instance, in $Q_3$ with unit weights, the binary expansions of $1,0,2,6,7$ induce a path in that order. Only its two middle edges are heavy. They meet, so $k=\nu_w(S)=1$, although neither parity class is present.
+
+A \emph{swap} removes one selected vertex and inserts one unselected vertex. Write $D_w(S)$ for the minimum number of swaps to an extremal set of the same size at the same weights. Relative to a distinguished direction, a \emph{column} is a pair of vertices differing in that direction.
+
+\begin{theorem}[Dominant direction]\label{dom}
+Let $n\ge3$, $k>0$ and $d=n-1$. Give one direction weight $W\ge1$ and the others weight one. If
+\begin{equation}\label{threshold}
+ d(W+d)<W^2+d,
+\end{equation}
+then $S$ is extremal exactly when it meets every column. Moreover, writing $z$ for the number of empty columns,
+\[
+ D_w(S)=z,\qquad r<n-2\ \Longrightarrow\ D_w(S)=r.
+\]
+For each $k\in\{1,2\}$ there are sets with $r=n-2$ and $D_w(S)=2^{n-2}-1$, the largest possible distance for these $k$. If \eqref{threshold} fails, some set of positive excess meets every column but is not extremal.
+\end{theorem}
+
+Thus a small relative surplus need not imply a small relative distance, even for strictly positive weights. We prove Theorem~\ref{dom} first, allowing unequal weights in the other directions. Theorem~\ref{univ} then follows by comparing the column descriptions.
+
+\section{Avoiding edges and locating a half-sized set}
+Consider a finite bipartite graph with positive edge weights and a real symmetric matrix $A$ whose entries on edges are their weights with either sign and whose other entries vanish. Assume $A^2=EI$ for $E>0$. The cube on its positive-weight edges has such a matrix: start with the one-by-one zero matrix and, for each new weight $w$, replace $B$ by
+\[
+ \begin{pmatrix} B&wI\\ wI&-B\end{pmatrix}.
+\]
+Squaring adds $w^2 I$ to each copy of $B^2$ on the diagonal and cancels the off-diagonal blocks. This is the weighted version of Huang's recursion~\cite{huang}.
+
+\begin{lemma}[Avoidance]\label{avoid}
+Let $F$ be a set of edges, and let $b(x)$ be the sum of weights of edges of $F$ incident to $x$. Put $q^2=\max_{xy\in F} b(x)b(y)$, with empty maximum zero. If $q<\sqrt E$, the graph minus $F$ has a perfect matching. Its inherited signed matrix has least singular value at least $\sqrt E-q$.
+\end{lemma}
+\begin{proof}
+Let $L$ agree with $A$ on $F$ and vanish elsewhere. The absolute row sum of $L^2$ at $x$ is at most
+\[
+ \sum_{y:xy\in F}|L_{xy}|b(y)\le q^2,
+\]
+since for $b(x)>0$ every such $b(y)$ is at most $q^2/b(x)$, and otherwise the row vanishes. Symmetry gives $\|L\|_2^2=\rho(L^2)\le q^2$. As $\|Au\|_2=\sqrt E\|u\|_2$, the reverse triangle inequality proves the singular value bound. The matrix $A-L$ is invertible. In bipartition order it has zero diagonal blocks, so its off-diagonal block is square and invertible. A nonzero term in that block's determinant gives the matching.
+\end{proof}
+The strict inequality cannot be dropped: deleting a full star in the unit cube has $q^2=n$ and isolates its center.
+
+\begin{corollary}\label{base}
+There is a perfect matching of the cube on positive-weight edges whose edges wholly in $S$ are all heavy. In particular $\nu_w(S)\ge k$.
+\end{corollary}
+\begin{proof}
+Delete the positive-weight edges inside $S$ with degree product below $E$. The deleted degrees are at most $d_S$ at their endpoints, so Lemma~\ref{avoid} applies. If $a$ matching edges are entirely outside $S$ and $t$ entirely inside, subtracting the two vertex counts gives $2(t-a)=2k$.
+\end{proof}
+A set containing a whole parity class is extremal: each matching edge uses one of the $k$ selected vertices of the other class. This also proves sharpness for every $k$.
+
+\begin{proposition}[Equality certificates and face deficits]\label{core}
+The largest independent set $T$ in $H_w(S)$ has size $M-r$. For any such $T$ let $p$ be the largest product $d_S(x)d_S(y)$ on positive-weight cube edges within $T$, or zero if none exist. For any set of directions $J$ with $\sum_{j\in J}w_j^2>p$, each face obtained by fixing all bits outside $J$ contains at most half its vertices in $T$. The deficits from half sum to $r$. At equality each such face has a perfect matching between its part of $T$ and the remainder of the face.
+\end{proposition}
+\begin{proof}
+By K\H{o}nig's matching theorem the minimum vertex cover of $H_w(S)$ has size $k+r$. Its complement in $S$ gives the asserted size. In each face delete the positive-weight edges internal to $T$ and apply Lemma~\ref{avoid} with the face energy. The deleted degree products are at most $p$. Every vertex of $T$ in the face is matched outside $T$. Summing the differences from half gives $M-|T|=r$. If this is zero, every matching edge in each face crosses the cut.
+\end{proof}
+
+There is also a test using any matching from Corollary~\ref{base}. Equality requires $a=0$ in its proof. In that case equality holds exactly when one endpoint of each of the $k$ internal pairs can be marked so as to cover all heavy edges. Indeed a cover of size $k$ must meet every one of the disjoint pairs, and conversely such marks give a cover. The choices form a Boolean formula with at most two literals per clause: each heavy edge requires at least one of its endpoints marked, with vertices off the internal pairs fixed unmarked.
+
+\section{Columns and stability}
+Let $n\ge2$. View the columns as the vertices of $Q_d$, $d=n-1$. Write $W$ for the distinguished weight and $a_1,\ldots,a_d>0$ for the other weights. Put $b=\sum a_j$, $e=\sum a_j^2$ and assume
+\begin{equation}\label{strong}
+ b(W+b)<W^2+e,\qquad W\min_j a_j\ge e.
+\end{equation}
+Call a column empty, single or double according to its number of selected vertices. A double is isolated if all neighboring columns are empty. Write $i$ for the number of isolated doubles.
+
+\begin{lemma}\label{count}
+Under \eqref{strong}, $r=z-i$. Equality holds exactly when $z=0$ or the columns alternate between empty and double according to their parity in $Q_d$. The latter case requires $k=0$.
+\end{lemma}
+\begin{proof}
+There are $k+z$ doubles. The selected vertex of a single has degree at most $b$, and every vertex has degree at most $W+b$. Thus singles are incident to no heavy edge. An isolated double has only its vertical edge, of product $W^2<E$. In any other double one endpoint has degree at least $W+\min_j a_j$ and the other at least $W$. Its vertical edge is heavy. These edges form a matching covering every possible endpoint of a heavy edge, proving the formula.
+
+All $di$ incidences from isolated doubles go to empty columns, so $i\le z$. If $i=z>0$ every neighbor of an empty column must itself be an isolated double. By connectedness this alternation fills the base cube. The converse follows by counting.
+\end{proof}
+
+For $k>0$ each swap fills at most one empty column, and moving a vertex from each of $z$ distinct doubles to the empty columns suffices. Hence $D_w(S)=z$. This also gives the number of extremal sets at fixed $k>0$: choose the $k$ doubles and then one vertex in every remaining column, giving $\binom{M}{k}2^{M-k}$.
+
+\begin{lemma}\label{boundary}
+For $d\ge2$, if a nonempty set $U$ of one parity of $Q_d$ has open neighborhood $N(U)$ strictly smaller than the opposite parity class, then $|N(U)|-|U|\ge d-1$.
+\end{lemma}
+\begin{proof}
+Dropping the last bit maps each parity class bijectively to $Q_{d-1}$. The image of $N(U)$ is the closed neighborhood of the image of $U$. Its external boundary separates that image from a nonempty remainder.
+
+For completeness, deleting fewer than $m$ vertices leaves $Q_m$ connected. For $m=1$ this is immediate. Split $Q_m$ into two copies of $Q_{m-1}$. If both lose at most $m-2$ vertices, each remains connected by induction and at least one of the $2^{m-1}>m-1$ joining edges survives. Otherwise one half is intact and every surviving vertex of the other half has a neighbor in it. Taking $m=d-1$ proves the claim.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{dom}]
+For unit transverse weights, \eqref{threshold} implies $W>d$ and hence \eqref{strong}. In fact the distance and surplus claims work throughout \eqref{strong}. If $i>0$, take a nonempty parity part of the isolated doubles. Its neighborhood is contained in the empty columns, of which there are at most $(M-k)/2<M/2$ since $k+z$ columns are double. Lemma~\ref{boundary} applies. The other parity part has disjoint neighborhood of size at least its own size, by flipping a fixed bit. Thus $z-i\ge d-1$. Below this threshold $i=0$, so $D_w(S)=z=r$.
+
+For sharpness, double all odd columns and put $k\in\{1,2\}$ vertices in the all-zero column, leaving the other even columns empty. Exactly $d$ odd columns neighbor zero, and zero is not isolated. Hence
+\[
+ z=M/2-1,\qquad i=M/2-d,\qquad r=d-1.
+\]
+The integer bound $z\le\lfloor(M-k)/2\rfloor$ proves maximality.
+
+Finally suppose \eqref{threshold} fails. Remove two adjacent vertices in the lower layer, in columns $0$ and $1$ (binary notation). Here $k=M-2>0$. Match the upper vertices of columns $0,1$ respectively to the upper vertices of $2,3$. Their products are $d(W+d)\ge E$. Match the lower vertices of $2,3$ to one another. Their product is $(W+d-1)^2\ge W^2+d$ since $W\ge1$ and $d\ge2$. Match all remaining columns vertically: each upper endpoint has degree $W+d$ and each lower endpoint at least $W$, so the product is at least $E$. This gives $M-1=k+1$ disjoint heavy edges although every column is occupied.
+\end{proof}
+
+\section{Testing all weights}
+\begin{proof}[Proof of Theorem~\ref{univ}]
+The $n$ distinguished weightings satisfy \eqref{strong}. Suppose first that $k>0$ and all listed tests give equality. By Lemma~\ref{count}, every pair in every direction meets $S$. Thus the complement of $S$ is independent in the cube.
+
+For an induced edge $xy$ in direction $j$ and each $\ell\ne j$, at least one of $x^\ell,y^\ell$ belongs to $S$, since they are adjacent. At unit weights the degrees at $x,y$ therefore sum to at least $n+1$. Both are positive integers, so their product is at least their sum minus one, hence at least $n$. Every induced edge is heavy. The unit test and Proposition~\ref{core} now give an independent set of size $M$ in the cube inside $S$. All $nM$ edges of the cube meet this independent set by regularity. Its complement is also independent, so connectedness forces the two sets to be the parity classes. The converse was proved after Corollary~\ref{base}.
+
+When $k=0$, alternation for any one of the distinguished tests means precisely parity on the remaining bits. Otherwise every column in every direction is single, so $S$ is a parity class. Conversely a parity class has no edges, and omitting bit $j$ gives only disjoint edges of product $w_j^2<E$ for positive weights. Thus both kinds pass every test.
+\end{proof}
+Allowing zero weights as well removes the omitted-bit case, by concentrating all weight on that bit. For $n=1$ the only sets under consideration are singletons and the entire edge, and all are extremal.
+
+\begin{proposition}[Cost of testing]\label{tests}
+For $n\ge3$ any fixed family of positive weightings that detects universal equality for all $S$ with $k=1$ needs at least $n$ members. If unit weights are required, the minimum is $n+1$.
+\end{proposition}
+\begin{proof}
+For each bit $j$ take the even class on the other bits, leaving $j$ free, and add a single outside vertex $c$. This set contains neither full parity class, since it started with $M/2$ vertices of each parity. Its edges consist of the original $j$-matching and the new edges at $c$. At most one endpoint of any matched pair gains a neighbor. Put $L=\max_{\ell\ne j}w_\ell$. If $w_j\le L$, every original pair has product at most
+\[
+ w_j(w_j+L)\le w_j^2+L^2<E,
+\]
+using a third positive weight. All heavy edges then meet $c$, so equality follows from Corollary~\ref{base}. To reject this set a weighting must have $j$ as its unique largest coordinate. No weighting can do this for two different bits, and unit weights do it for none. The upper bound with the unit test follows from Theorem~\ref{univ}.
+\end{proof}
+
+\section{Other graphs and remaining questions}
+The avoidance lemma and matching bound apply to any bipartite graph with the stated signed matrix, taking half its order in place of $M$. For instance, replace each vertex of an even cycle of length at least six by two independent vertices and each cycle edge by all four edges between its pairs. Put $u=(1,1)^t$, $v=(1,-1)^t$. In cyclic order use the block $uv^t$ from each pair to the next and its transpose in reverse. Two forward steps give zero since $v^tu=0$, as do two backward steps. Returning steps contribute $2uu^t+2vv^t=4I$. Thus the unit-weight graph qualifies with $E=4$. It is not a cube: the two vertices in a pair have four common neighbors, whereas distinct cube vertices have at most two.
+
+Regularity alone does not suffice. For each $s\ge2$, take two copies of $K_{s,s-1}$ and join the larger parts by a perfect matching, reversing one bipartition. This connected $s$-regular bipartite graph has $4s-2$ vertices. The union of the two larger parts has $2s$ vertices and induces just a matching. All products equal $1<s$, so not even one edge qualifies at threshold $s$. For $s=2$ this is the six-cycle.
+
+The results leave two questions. Can $n$ fixed positive tests suffice without the unit test? For unit weights alone, what is the largest positive $k$ allowing equality without a full parity class? The universal classification does not settle either question.
+
+\section*{Acknowledgments and Research Transparency}
+\begingroup\setlength{\parindent}{0pt}\setlength{\parskip}{5pt}
+Adam Blake Culler directed the investigation, provided the research infrastructure and oversaw the verification process. This statement does not attribute the derivation of individual proofs to him.
+
+OpenAI GPT-6.3 Astra via OpenAI Codex contributed candidate arguments, proof checks, Lean formalization and manuscript preparation. Separate model sessions examined parts of the argument. These checks are not independent human peer review. The finite calculations are checks, not proofs. The accompanying Lean 4 development treats the universal classification, testing lower bounds, dominant-direction matching and stability results, and supporting deletion and face arguments. Its guide identifies the precise statements and hypotheses checked. The formalization does not certify the literature assessment or every observation in the text.
+\par\endgroup
+\begin{thebibliography}{9}
+\bibitem{first} A. B. Culler, \emph{Disjoint heavy edges in weighted hypercubes}, manuscript, December 17, 2026.
+\bibitem{huang} H. Huang, \emph{Induced subgraphs of hypercubes and a proof of the Sensitivity Conjecture}, Ann. of Math. (2) \textbf{190} (2019), 949--955. \href{https://arxiv.org/abs/1907.00847}{arXiv:1907.00847}.
+\bibitem{mathews} D. V. Mathews, \emph{The sensitivity conjecture, induced subgraphs of cubes, and Clifford algebras}, \href{https://arxiv.org/abs/1907.12357}{arXiv:1907.12357} (2019).
+\bibitem{LNS} S. Laplante, R. Naserasr and A. Sunny, Sensitivity lower bounds from linear dependencies, \emph{45th International Symposium on Mathematical Foundations of Computer Science} (2020), article 62. DOI: 10.4230/LIPIcs.MFCS.2020.62.
+\bibitem{PS} J.-H. Park and S. H. Son, Conditional matching preclusion for hypercube-like interconnection networks, \emph{Theoretical Computer Science} \textbf{410} (2009), 2632--2640. DOI: 10.1016/j.tcs.2009.02.041.
+\bibitem{Zer} R. Zeraoulia, Boundary matching multiplicity from orthogonal signings: determinant bounds, stability, and refined cube certificates, preprint, Zenodo record 22087393 (2026).
+\end{thebibliography}
+\end{document}
